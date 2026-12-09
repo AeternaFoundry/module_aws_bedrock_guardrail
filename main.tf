@@ -85,6 +85,15 @@ resource "aws_bedrock_guardrail" "bedrock_guardrails" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "topic_policy_config" {
     for_each = each.value.topic_policy_config != null ? each.value.topic_policy_config : []
     content {

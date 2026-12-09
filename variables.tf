@@ -46,6 +46,10 @@ Optional:
             - output_action (optional)
             - output_enabled (optional)
             - pattern (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - topic_policy_config (block):
         - tier_config (optional, block):
             - tier_name (optional)
@@ -122,6 +126,11 @@ EOT
         pattern        = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     topic_policy_config = optional(list(object({
       tier_config = optional(list(object({
         tier_name = optional(string)
